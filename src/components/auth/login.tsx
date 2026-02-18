@@ -120,7 +120,7 @@ export default function LoginForm() {
       console.error(err);
       toast.error(
         err.response?.data?.detail ||
-          "Login failed. Check your recovery phrase.",
+        "Login failed. Check your recovery phrase.",
       );
     } finally {
       setIsLoading(false);
@@ -339,14 +339,38 @@ export default function LoginForm() {
                     : "Fast Unlock"}
             </CardTitle>
             <CardDescription>
-              {step === LoginStep.PSEUDONYM &&
-                "Enter your pseudonym to continue"}
-              {step === LoginStep.UNLOCK &&
-                "How would you like to verify your identity?"}
-              {step === LoginStep.MNEMONIC &&
-                "Enter your 12-word recovery phrase"}
-              {step === LoginStep.PIN && "Enter your 4-8 digit session PIN"}
+
+              <div
+                className="flex items-start sm:items-center p-4 mb-4 text-sm text-green-800 bg-gray-100 rounded-md"
+                role="alert"
+              >
+                <svg
+                  className="w-4 h-4 mr-2 flex-shrink-0 text-gray-600"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11V5a1 1 0 10-2 0v2a1 1 0 102 0zm-1 4a1 1 0 100 2 1 1 0 000-2z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                <span>
+                  {step === LoginStep.PSEUDONYM &&
+                    "Enter your pseudonym to continue"}
+                  {step === LoginStep.UNLOCK &&
+                    "How would you like to verify your identity?"}
+                  {step === LoginStep.MNEMONIC &&
+                    "Enter your 12-word recovery phrase"}
+                  {step === LoginStep.PIN &&
+                    "Enter your 4-8 digit session PIN"}
+                </span>
+              </div>
+
+
             </CardDescription>
+
           </CardHeader>
           <CardContent>
             {step === LoginStep.PSEUDONYM && renderPseudonymStep()}
